@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dropout Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs"></div>
+    <div class="container">
+        <header>
+            <h1>Student Dropout Predictor</h1>
+            <p>AI-Powered Academic Risk Assessment</p>
+        </header>
+
+        <main>
+            <section class="prediction-section">
+                <div class="card form-card">
+                    <h2>Student Details</h2>
+                    <form id="prediction-form">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" name="Age" required min="16" max="100" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select name="Gender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Marital Status</label>
+                            <select name="Marital_Status">
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Attendance Rate (%)</label>
+                            <input type="number" name="Attendance_Rate" step="0.1" min="0" max="100" value="85">
+                        </div>
+                        <div class="form-group">
+                            <label>GPA (Previous Semester)</label>
+                            <input type="number" name="GPA_Previous_Semester" step="0.01" min="0" max="4.0" value="3.5">
+                        </div>
+                        <div class="form-group">
+                            <label>Parent Income ($)</label>
+                            <input type="number" name="Parent_Income" min="0" value="50000">
+                        </div>
+                        <div class="form-group">
+                            <label>Study Hours/Week</label>
+                            <input type="number" name="Study_Hours_Per_Week" min="0" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label>Distance From Home (Km)</label>
+                            <input type="number" name="Distance_From_Home_Km" step="0.1" min="0" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Part Time Job</label>
+                            <select name="Part_Time_Job">
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tuition Payments Late?</label>
+                            <select name="Tuition_Payments_Late">
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Predict Risk</button>
+                    </form>
+                </div>
+
+                <div class="card result-card" id="result-card" style="display: none;">
+                    <h2>Prediction Result</h2>
+                    <div class="result-display">
+                        <div class="risk-circle" id="risk-circle">
+                            <span id="risk-percentage">--%</span>
+                        </div>
+                        <h3 id="risk-label">Low Risk</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="analysis-section">
+                <h2>Statistical Analysis</h2>
+                <div class="upload-area">
+                    <h3>Retrain with Custom Data</h3>
+                    <input type="file" id="csv-upload" accept=".csv">
+                    <button class="btn-secondary" onclick="uploadData()">Upload & Retrain</button>
+                    <p id="upload-status"></p>
+                </div>
+                
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Feature Importance</h3>
+                        <img src="http://localhost:5000/plots/feature_importance.png" alt="Feature Importance" id="plot-importance">
+                    </div>
+                    <div class="chart-card">
+                        <h3>Correlation Matrix</h3>
+                        <img src="http://localhost:5000/plots/correlation_matrix.png" alt="Correlation Matrix" id="plot-correlation">
+                    </div>
+                    <div class="chart-card">
+                        <h3>Target Distribution</h3>
+                        <img src="http://localhost:5000/plots/target_distribution.png" alt="Target Distribution" id="plot-distribution">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

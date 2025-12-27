@@ -1,0 +1,6 @@
+Student_ID,Gender,Age,Marital_Status,Attendance_Rate,GPA_Previous_Semester,Parent_Income,Study_Hours_Per_Week,Distance_From_Home_Km,Tuition_Payments_Late,Part_Time_Job,Dropout_Probability,Dropout_Status
+1001,Male,22,Single,68.16,1.75,68840.0,17,6.4,0,No,0.8510643387918058,1
+1002,Female,17,Single,94.86,3.99,43713.0,4,20.1,0,No,0.0444159536105517,0
+1003,Male,25,Married,58.44,0.92,32487.0,13,12.8,0,Yes,0.7734567514225242,1
+1004,Male,17,Single,75.35,2.19,54823.0,27,1.8,0,Yes,0.036510192749802,0
+1005,Male,21,Single,79.91,2.68,49144.0,29,18.6,0,Yes,0.0017519493609224,0
